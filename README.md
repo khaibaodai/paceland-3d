@@ -13,4 +13,6 @@ Mỗi thư mục gồm:
 
 Trang trên paceland.vn (repo `paceland-website`, file `3d/<thu-muc>.html`) nhúng bản ở đây toàn màn hình và chuyển tiếp tham số `?du-an=...`. Bản ở đây gắn `noindex, indexifembedded`: Google không xếp hạng link github.io, nhưng vẫn đọc nội dung khi nó được nhúng trên paceland.vn.
 
+Giao diện theo nhận diện PaceLand (cùng màu, font với `assets/css/styles.css` của trang chính). Đổi màu khung, nút, chữ ở `:root` trong CSS của `index.html`; đổi màu nhãn vẽ trong cảnh 3D ở khối `PL` đầu script. Màn hình chờ `#__boot` giống hệt `.tai` bên trang nhúng: sửa bên này thì sửa cả bên kia.
+
 Thêm bản đồ mới: tạo thư mục `<ten-du-an>/` cùng cấu trúc ở repo này, rồi thêm trang `3d/<ten-du-an>.html` bên repo `paceland-website`.
