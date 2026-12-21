@@ -118,7 +118,9 @@ button.on{background:var(--red);border-color:var(--red);color:#fff}
 #projInfo table.lt{margin:8px 0;font-size:12px;font-variant-numeric:tabular-nums}
 #projInfo .lt th{font:700 11px/1.3 var(--head);color:var(--ink-soft);text-align:left;vertical-align:bottom;padding:4px 6px 6px 0}
 #projInfo .lt td{width:auto;color:var(--ink);cursor:pointer;padding:6px 6px 6px 0}
-#projInfo .lt td:first-child b{white-space:nowrap}
+#projInfo .lt td:first-child,#projInfo .lt b{white-space:nowrap}
+#projInfo .lt wbr,#projInfo .lt .gon{display:none}   /* chỉ bật trên điện thoại */
+#projInfo .layl .lt td:nth-child(2){padding-left:16px;text-indent:-16px}   /* loại căn dài xuống dòng thì thẳng hàng với chữ, không chui dưới ô màu */
 #projInfo .lt td small{margin-top:0;font-size:11px}
 #projInfo .lt i{display:inline;width:auto;padding:0 5.5px;margin-right:5px;font-size:9px;vertical-align:1px}   /* inline để ô màu không rớt khỏi chữ đi kèm */
 @media (hover:hover){#projInfo .lt tr[data-i]:hover td{background:var(--red-tint)}}
@@ -233,7 +235,11 @@ section .note{font-size:13px;line-height:1.6;color:var(--ink-soft);border-top:1p
   #sideT .phu{display:none}
   #projInfo .layl .lt{font-size:11.5px}
   #projInfo .layl .lt th,#projInfo .layl .lt td{padding-right:3px}
-  #projInfo .layl .lt i{display:none}            /* bảng căn 5 cột: bỏ ô màu để đủ chỗ cho cột Hướng */
+  /* bảng căn 5 cột: bỏ ô màu, viết gọn PENTHOUSE thành PH; tầng duplex, penthouse (.chat) được ngắt mã căn sau số tầng */
+  #projInfo .layl .lt i,#projInfo .layl .lt .dai{display:none}
+  #projInfo .layl .lt .gon,#projInfo .layl .lt.chat wbr{display:inline}
+  #projInfo .layl .lt td:nth-child(2){padding-left:0;text-indent:0}
+  #projInfo .layl .lt.chat td:first-child{white-space:normal}
   #floorbox{left:8px;right:8px;flex-wrap:wrap;gap:2px 12px;padding:8px 12px}
   #floorbox small{flex-basis:100%;max-width:none;font-size:11px}
   #stage.co-tang{--day:86px}
@@ -2932,9 +2938,9 @@ function layBuild(){const T=LAY.T;if(!T)return;layClear();const f=LAY.floor,P=la
   if(fb&&fb.offsetHeight)lg.style.setProperty('bottom',Math.max(64,innerHeight-fb.getBoundingClientRect().top+8)+'px','important');   // chú thích luôn nằm trên thanh tầng
   layList();}
 function layList(){const el=document.getElementById('projInfo');if(!el)return;el.querySelectorAll('.layl').forEach(x=>x.remove());const T=LAY.T,f=LAY.floor,P=layPlan(T,f);
-  const rows=P.units.map((u,i)=>`<tr data-i="${i}"${i===LAY.picked?' class="on"':''}><td>${esc(layCode(T,f,u)).replace(/^(\S+)(?: (\(.*\)))?$/,(m,ma,phu)=>`<b>${ma}</b>`+(phu?` <small>${phu}</small>`:""))}${layUp(u)?' <small>(tầng trên)</small>':''}</td><td><i style="background:${(LTYPES[u[1]]||LTYPES['2BR'])[0]}"></i>${esc(u[1])}</td><td>${u[2]?u[2].toFixed(1):'–'}</td><td>${u[3]?u[3].toFixed(1):'–'}</td><td>${esc(u[5])}</td></tr>`).join('');
+  const rows=P.units.map((u,i)=>`<tr data-i="${i}"${i===LAY.picked?' class="on"':''}><td>${esc(layCode(T,f,u)).replace(/^(\S+)(?: (\(.*\)))?$/,(m,ma,phu)=>`<b>${ma.replace(/^(\w+-\w+-)(?=\w)/,"$1</b><wbr><b>")}</b>`+(phu?` <small>${phu}</small>`:""))}${layUp(u)?' <small>(tầng trên)</small>':''}</td><td><i style="background:${(LTYPES[u[1]]||LTYPES['2BR'])[0]}"></i>${esc(u[1]).replace("PENTHOUSE",'<span class="dai">PENTHOUSE</span><span class="gon">PH</span>')}</td><td>${u[2]?u[2].toFixed(1):'–'}</td><td>${u[3]?u[3].toFixed(1):'–'}</td><td>${esc(u[5])}</td></tr>`).join('');
   const html=`<div class="layl"><b>Tầng ${esc(layName(T,f))}</b> · ${P.units.length} căn · mặt bằng tầng ${esc(P.label)}${P.approx?'<div class="apx">Tầng này chưa có bản vẽ riêng của CĐT, đang hiển thị tạm mặt bằng điển hình tầng '+esc(P.label)+'.</div>':''}
-    <table class="lt"><tr><th>Căn</th><th>Loại</th><th>Tim tường</th><th>Thông thủy</th><th>Hướng</th></tr>${rows}</table>
+    <table class="lt${P.units.some(u=>/DUPLEX|PENTHOUSE/.test(u[1]))?" chat":""}"><tr><th>Căn</th><th>Loại</th><th>Tim tường</th><th>Thông thủy</th><th>Hướng</th></tr>${rows}</table>
     <small>Kéo thanh tầng ở dưới để đổi tầng. Diện tích theo mặt bằng tầng của CĐT (m²).</small></div>`;
   const anchor=el.querySelector('.twinfo');if(anchor)anchor.insertAdjacentHTML('afterend',html);else el.insertAdjacentHTML('beforeend',html);
   el.querySelectorAll('.layl tr[data-i]').forEach(tr=>tr.onclick=()=>{layPick(+tr.dataset.i,true);});}
