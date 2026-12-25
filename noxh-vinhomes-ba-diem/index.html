@@ -2100,9 +2100,9 @@ $('duAnInfo').innerHTML=`<h3>NOXH Vinhomes Bà Điểm</h3><p class="pt">Tên ph
 $('dkInfo').innerHTML=`<h3>Mua NOXH ở TP.HCM</h3><p class="pt">Thu nhập thực nhận bình quân mỗi tháng, tối đa:</p>
   <table class="dk"><thead><tr><th></th><th>Mức chung</th><th>Từ 3 người phụ thuộc</th></tr></thead><tbody>
   <tr><td>Độc thân</td><td>27,5 triệu</td><td>30 triệu</td></tr><tr><td>Độc thân nuôi con nhỏ</td><td>38,5 triệu</td><td>42 triệu</td></tr><tr><td>Vợ chồng, cộng cả hai</td><td>55 triệu</td><td>60 triệu</td></tr></tbody></table>
-  <ul><li>Chưa có nhà ở TP.HCM, hoặc có nhưng dưới 15&nbsp;m² mỗi người.</li><li>Chưa mua, thuê mua nhà ở xã hội, chưa hưởng hỗ trợ nhà ở tại TP.HCM.</li><li>Không cần hộ khẩu TP.HCM.</li></ul>
+  <ul><li>Chưa có nhà ở TP.HCM theo địa giới trước sáp nhập, hoặc có nhưng dưới 15&nbsp;m² mỗi người.</li><li>Nhà cách chỗ làm từ 14,5&nbsp;km (ở phường) hoặc 20&nbsp;km (ở xã) vẫn được xét, nếu dự án gần chỗ làm hơn.</li><li>Chưa mua, thuê mua nhà ở xã hội, chưa hưởng hỗ trợ nhà ở tại TP.HCM.</li><li>Không cần hộ khẩu TP.HCM.</li></ul>
   <h3>Thuê NOXH</h3><p class="chu">Đúng nhóm đối tượng là được thuê, không xét thu nhập và nhà ở.</p>
-  <p class="src">Mức thu nhập áp cho người thu nhập thấp, công nhân, người lao động, cán bộ, công chức, viên chức. Nguồn: Điều 76, 78 Luật Nhà ở 2023; Nghị định 100/2024 và 136/2026; văn bản hợp nhất 02/2026/VBHN-QĐ-UBND của UBND TP.HCM.</p>`;
+  <p class="src">Mức thu nhập áp cho người thu nhập thấp, công nhân, người lao động, cán bộ, công chức, viên chức. Từ 1/7/2027 áp dụng Luật Nhà ở 2026, điều kiện có thể khác. Nguồn: Điều 76, 78 Luật Nhà ở 2023; Nghị định 100/2024 và 136/2026; văn bản hợp nhất 02/2026/VBHN-QĐ-UBND và Công văn 21022 của Sở Xây dựng TP.HCM.</p>`;
 function moDD(id){document.querySelectorAll('#menus .dd').forEach(d=>{const on=d.id===id;d.classList.toggle('open',on);d.querySelector('.ddh').setAttribute('aria-expanded',String(on));});}
 const hang=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
 const GAN=[['mg','Mầm non'],['th','Tiểu học'],['cs','THCS'],['pt','THPT'],['yt','Y tế'],['bv','Bệnh viện'],['cho','Chợ'],['ho','Hồ, kênh']];
