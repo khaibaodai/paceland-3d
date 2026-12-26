@@ -377,13 +377,18 @@ html.nho-nhan .tag:not(.do):not(.can):not(.ti) span{display:none}   /* màn hẹ
 #card{max-height:min(62%,560px)}
 /* thẻ căn: layout, hình nhìn ra, thông số. Nút đóng và nút "Nhận thông tin" đứng yên khi cuộn */
 #cCan{display:none}
-#card.co-can #cCan{display:block}
+#card.co-can #cCan{display:flex;flex-direction:column}
+.c-hinh,.c-tin{display:contents}
+#cSo{order:1}#cTang{order:2}#cLo{order:3}.cn{order:4}.cn-dau{order:5}#cRa{order:6}#cTs{order:7}#cVe{order:8}
 #card.co-can{width:min(376px,calc(100% - 150px));max-height:calc(100% - 122px - var(--day));overscroll-behavior:contain}
 #card.co-can .x{position:sticky;top:-8px;right:auto;z-index:4;float:right;margin:-8px -10px 0 0;border-radius:50%;background:var(--paper)}
 #card.co-can h3{padding-right:0}
 #card.co-can .t{margin-bottom:6px}
-.cn{display:flex;gap:6px;margin-top:8px}
-.cn button{flex:1;padding:8px 6px}
+.cn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.cn .chu{margin:0}
+.cn button{flex:none;padding:6px 10px;font-size:12px}
+#cVe{width:100%;margin-top:10px;padding:8px 6px}
+#sideWrap:not(.closed){z-index:40}      /* khách tự mở bảng Góc nhìn khi thẻ căn đang hiện: bảng nằm trên thẻ (cùng lớp 40, đứng sau trong trang), dưới các bảng bên phải */
 .cn-dau{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 7px}
 .cn-dau h4{font:700 13px/1.3 var(--head)}
 .cn-dau button{padding:6px 10px;font-size:12px}
@@ -437,11 +442,11 @@ html.nho-nhan .tag:not(.do):not(.can):not(.ti) span{display:none}   /* màn hẹ
 
 /* ---------- Hình nhìn ra từng mặt thoáng ---------- */
 .ra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
-.ra.mot{grid-template-columns:minmax(0,1fr)}
+.ra.n1{grid-template-columns:minmax(0,1fr)}
 .ra button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:0;background:none;text-align:left;font:400 12px/1.42 var(--body);color:var(--ink-soft)}
 .ra b{display:block;font:700 12.5px/1.35 var(--head);color:var(--ink)}
 .ra-anh{display:block;aspect-ratio:8/5;margin-bottom:5px;border-radius:4px;overflow:hidden;background:var(--cloud)}
-.ra.mot .ra-anh{aspect-ratio:21/9}
+.ra.n1 .ra-anh{aspect-ratio:21/9}
 .ra img{display:block;width:100%;height:100%;object-fit:cover}
 .ra img[hidden]{display:none}
 @media (hover:hover){.ra button:hover b{color:var(--red)}.ra button:hover .ra-anh{outline:2px solid var(--red);outline-offset:1px}}
@@ -449,6 +454,8 @@ html.nho-nhan .tag:not(.do):not(.can):not(.ti) span{display:none}   /* màn hẹ
 /* ---------- Thông số căn ---------- */
 .chu{margin-top:5px;font-size:11.5px;line-height:1.4;color:var(--ink-soft)}
 .chu i{display:inline-block;margin-right:6px;border:4.5px solid transparent;border-right:0;border-left:7px solid var(--red);vertical-align:0}
+.chu i.o{width:9px;height:9px;margin-right:5px;border:0;border-radius:2px;background:var(--ink);vertical-align:-1px}
+.chu span+span{margin-left:12px}
 .ts.so{grid-template-columns:auto auto minmax(0,1fr);gap:0 16px;margin:0 0 8px}
 .ts.so dd{font-size:13.5px;font-weight:700}
 #card.co-can .ts.so div{padding-top:7px}
@@ -469,6 +476,7 @@ html.nho-nhan .tag:not(.do):not(.can):not(.ti) span{display:none}   /* màn hẹ
 #fpTab,#fpDoi{display:flex;gap:6px}
 #fpCan{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:26px;align-items:center;flex:0 1 auto;min-height:0;margin-bottom:12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .fp-hinh{min-width:0}
+#fpv .ra-gon{display:none}
 .fp-tin{align-self:start}
 .fp-tin figure{margin-top:10px}
 .fp-tin figure img{display:block;width:100%;border-radius:4px}
@@ -538,7 +546,8 @@ html.nho-nhan .tag:not(.do):not(.can):not(.ti) span{display:none}   /* màn hẹ
 @media (max-width:560px){
   #card.co-can{width:min(320px,calc(100% - 88px));max-height:min(64%,calc(100% - 173px - var(--day)))}
   .lo:not(.to) .n{font-size:10px}
-  .lo-h{--cao:236px}
+  #stage:has(#card.co-can) #attr{visibility:hidden}      /* thẻ căn đã phủ lên dòng nguồn ảnh: khỏi thò một mẩu nền tối bên cạnh thẻ */
+  .lo-h{--cao:clamp(190px,calc(100svh - 412px),236px)}      /* máy thấp: hình thấp lại để thấy trọn layout trong thẻ mà không phải cuộn */
   #fpv .fpb{padding:14px}
   #fpDoi span{display:none}
   #fpDoi button{width:38px;font-size:16px;line-height:1}
@@ -558,13 +567,62 @@ html.nho-nhan .tag:not(.do):not(.can):not(.ti) span{display:none}   /* màn hẹ
   #stage.nhin-can{--day:76px}
 }
 /* màn hình thấp: layout nằm ngay dưới tên căn, diện tích và hướng xuống dưới hình */
-@media (max-height:500px),(max-width:560px) and (max-height:640px){#card.co-can #cCan{display:flex;flex-direction:column}#cSo{order:1}#cChu,.cn,.cn-dau,#cRa,#cTs{order:2}}
-/* điện thoại xoay ngang: popup layout chia hai cột như máy tính */
-@media (min-width:640px) and (max-width:860px) and (max-height:500px){
-  #fpCan{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);gap:18px;padding-top:0;overflow:hidden}
-  .fp-hinh{margin-bottom:0}.fp-hinh .chu{display:none}
-  .fp-tin{max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
-  .lo.to .lo-h{--cao:calc(96svh - 205px)}
+@media (max-width:560px) and (max-height:640px){#cSo{order:3;margin-top:10px}}
+/* máy tính: thẻ căn hai cột, bấm vào căn là thấy cả layout, diện tích, hướng và hình nhìn ra. Dưới 1500 px thẻ lấy chỗ của bảng Góc nhìn (nhuongCho gập bảng, đóng thẻ thì mở lại), la bàn dời sang phải thẻ */
+@media (min-width:1240px) and (min-height:501px){
+  #card.co-can{left:12px;width:568px}
+  #card.co-can #cCan{display:grid;grid-template-columns:minmax(0,1fr) 204px;gap:0 20px;align-items:start}
+  .c-hinh{display:block}
+  .c-tin{display:flex;flex-direction:column}
+  .ra-gon,.cn-dau h4{display:none}
+  .lo-h{--cao:clamp(200px,calc(100svh - 380px),252px)}
+  #card.co-can .ts.so{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+  #card.co-can .ts.so div:nth-child(3){grid-column:1/-1}
+  #card.co-can .ts.so:has(.ca) div:not(.ca){grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:8px}      /* Sky Villa: nhãn "Tim tường tầng 36" nằm cùng dòng với số */
+  #cRa{order:2}
+  .cn-dau{order:3;margin:10px 0 0}
+  .cn-dau button{flex:1;padding:8px 6px}
+  #cRa .ra:is(.n1,.n2){grid-template-columns:minmax(0,1fr)}
+  #cRa .ra.n1 .ra-anh{aspect-ratio:8/5}
+  #cRa .ra.n2 .ra-anh{aspect-ratio:2/1}
+  #stage:has(#card.co-can) #compass{left:592px}
+  #stage:has(#card.co-can) #attr{left:650px}
+}
+@media (min-width:1240px) and (min-height:501px) and (max-height:800px){.ra-gon:not(.n1){display:inline}}
+@media (min-width:1240px) and (min-height:501px) and (max-height:700px){#cRa .ra.n1 .ra-anh{aspect-ratio:2/1}}
+@media (min-width:1500px) and (min-height:501px){
+  #card.co-can{left:160px}
+  #stage:has(#card.co-can) #compass{left:12px}
+  #stage:has(#card.co-can) #attr{left:740px}
+}
+/* màn hình thấp (điện thoại xoay ngang): thẻ căn không đủ chỗ cho hình layout nên chỉ ghi số liệu, kèm nút "Xem layout căn" luôn thấy ở chân thẻ; bấm vào căn thì app.js mở thẳng bản lớn (khoThap) */
+@media (max-height:500px){#cLo,.cn{display:none}}
+/* máy xoay ngang nhỏ (dưới 790 px): tên dự án thu lại một dòng, thẻ căn đứng gọn bên trái các bảng; máy to: dòng nguồn ảnh đứng cạnh thẻ */
+@media (max-height:500px) and (min-width:561px) and (max-width:790px){
+  #menus{width:min(340px,47vw)}
+  .top{max-width:calc(100% - 28px - min(340px,47vw));gap:10px}.top .logo{height:24px}.top-chu{padding-left:10px}.top h1{font-size:13px}
+  #card,#card.co-can{left:12px;width:min(376px,calc(100% - 32px - min(340px,47vw)))}
+  #ghDay button{padding:9px 6px;white-space:nowrap}
+}
+@media (max-height:500px) and (min-width:861px){#stage:has(#card:is(.co-can,.la-thap,.la-ti)) #attr{left:528px}#stage:has(#card:is(.co-can,.la-thap,.la-ti)) #attr :not(:first-child){display:none}}
+/* bản lớn trên màn thấp: hình chiếm trọn chiều cao cột trái; thẻ chuyển, số liệu và nút nằm ở cột phải */
+@media (min-width:640px) and (max-height:500px){
+  #fpv{padding:6px}
+  #fpv[data-tab="can"] .fpb{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr) 304px;gap:0 16px;height:100%;max-height:none;padding:12px 14px}
+  #fpv[data-tab="can"] #fpTitle{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #fpv .ra-gon{display:inline}
+  #fpv[data-tab="can"] .fp-dau{grid-area:2/2;margin:0 0 8px}
+  #fpv[data-tab="can"] #fpCan{display:contents}
+  #fpv[data-tab="can"] .fp-hinh{grid-area:2/1/5/2;align-self:center;margin:0}
+  #fpv[data-tab="can"] .fp-tin{grid-area:3/2;align-self:stretch;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  #fpv[data-tab="can"] .fpd{grid-area:4/2;gap:8px;margin-top:8px}
+  .fp-hinh .chu{display:none}
+  .lo.to .lo-h{--cao:calc(100svh - 114px)}
+  .fp-hinh:has(.hai-tang) .lo-h{--cao:calc(100svh - 156px)}
+  .lo.to .n{font-size:11.5px}.lo.to .mat{padding:4px 6px;font-size:11px}
+  #fpTab button{padding:8px 9px;font-size:12px}
+  #fpDoi span{display:none}#fpDoi button{width:36px;font-size:16px;line-height:1}
+  #fpv[data-tab="can"] .fpd button{flex:1 1 auto;padding:10px 6px;font-size:12px;white-space:nowrap}
   #fpv h3 small{display:inline;margin:0 0 0 10px}
 }
 
@@ -580,8 +638,9 @@ html.nho-nhan .tag:not(.do):not(.can):not(.ti) span{display:none}   /* màn hẹ
 #ghCard{width:100%;padding:11px 12px;font-weight:700}
 #card.co-can{padding-bottom:0}
 #card.co-can #ghDay{display:block}
+#cTo2{display:none}      /* "Xem layout căn": chỉ hiện khi màn thấp, thẻ không đủ chỗ cho hình layout */
 @media (max-width:860px){#ghDay{margin:8px -14px 0;padding:8px 14px 12px}}
-@media (max-height:500px){#ghDay{margin-top:4px;padding-top:6px;padding-bottom:8px}#ghCard{padding:9px 12px}}
+@media (max-height:500px){#ghDay{margin-top:4px;padding-top:6px;padding-bottom:8px}#card.co-can #ghDay{display:flex;gap:8px}#ghDay button{flex:1 1 auto;width:auto;padding:9px 8px;font-weight:700}#cTo2{display:block}}
 #card .fpbtn{background:var(--paper);border-color:var(--line-dam);color:var(--ink)}      /* nút chính của thẻ là "Nhận thông tin căn này" */
 @media (hover:hover){#card .fpbtn:hover{background:var(--paper);border-color:var(--red);color:var(--red)}}
 
@@ -780,12 +839,13 @@ html.nho-nhan .tag:not(.do):not(.can):not(.ti) span{display:none}   /* màn hẹ
   <div class="top"><a class="logo" href="https://paceland.vn/" target="_top" aria-label="PaceLand, về trang chủ paceland.vn"></a><div class="top-chu"><h1>Solina Signature by Wyndham</h1><p>Bản đồ 3D dự án<span class="rong"> · Vũng Tàu (nay thuộc TP.HCM, phường Rạch Dừa)</span> · bấm vào tháp để xem mặt bằng</p></div></div>
   <div id="compass" aria-hidden="true"><div class="n" id="needle"><i></i><span>B</span></div></div>
   <div id="card" role="region" aria-label="Thông tin đang xem"><button type="button" class="x" id="cX" aria-label="Đóng thẻ thông tin">×</button><img id="cAnh" alt="" hidden><h3 id="cTitle"></h3><div class="t" id="cType"></div>
-    <div id="cCan"><dl id="cSo" class="ts so"></dl><div id="cTang" class="hai-tang" role="group" aria-label="Tầng của căn hai tầng"></div><div id="cLo"></div><p id="cChu" class="chu"></p>
-      <div class="cn"><button type="button" id="cTo">Phóng to layout</button><button type="button" id="cVe">Mặt bằng tầng</button></div>
-      <div class="cn-dau"><h4>Tầm nhìn từ căn</h4><button type="button" id="cNhin">Đứng tại căn nhìn ra</button></div><div id="cRa"></div><dl id="cTs" class="ts"></dl></div>
+    <div id="cCan">
+      <div class="c-hinh"><div id="cTang" class="hai-tang" role="group" aria-label="Tầng của căn hai tầng"></div><div id="cLo"></div>
+        <div class="cn"><p id="cChu" class="chu"></p><button type="button" id="cTo" aria-label="Phóng to layout">Phóng to</button></div><dl id="cTs" class="ts"></dl><button type="button" id="cVe">Mặt bằng tầng</button></div>
+      <div class="c-tin"><dl id="cSo" class="ts so"></dl><div class="cn-dau"><h4>Tầm nhìn từ căn</h4><button type="button" id="cNhin">Đứng tại căn nhìn ra</button></div><div id="cRa"></div></div></div>
     <table id="cTable"></table><p id="cNote"></p>
     <div id="cThap" class="hang-nut"></div>
-    <div id="ghDay"><button type="button" id="ghCard" class="chinh">Nhận thông tin căn này</button></div></div>
+    <div id="ghDay"><button type="button" id="cTo2">Xem layout căn</button><button type="button" id="ghCard" class="chinh">Nhận thông tin căn này</button></div></div>
   <div id="menus">
     <div class="dd" id="ddProj"><button type="button" class="ddh" aria-expanded="false" aria-controls="duAnInfo">Dự án<svg class="mui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddb" id="duAnInfo"></div></div>
     <div class="dd" id="ddInfo"><button type="button" class="ddh" aria-expanded="false" aria-controls="projInfo">Tháp &amp; căn<svg class="mui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddb" id="projInfo"></div></div>
@@ -1972,7 +2032,7 @@ const vietTat=h=>h.split(' ').map(x=>x[0]).join('');      // "Đông Nam" -> "Đ
 const benNao=a=>{a=(a%360+360)%360;return a<45||a>=315?'tren':a<135?'phai':a<225?'duoi':'trai';};
 /* hình layout kèm nhãn phòng, cửa vào, hướng từng mặt thoáng, kim Bắc. to: bản phóng to; máy hẹp thì xoay đứng căn dài cho lớn hình.
    Chèn vào trang xong phải gọi xepLo() để chừa lề và gỡ nhãn đè nhau. */
-function hinhLayout(u,to){const o=hinhLo(u.vt,u.f),[tep,W,H]=o.a,sw=stage.clientWidth,rong=to&&sw>=861,doc=to&&sw<561&&W>1.5*H,w=doc?H:W,h=doc?W:H,xoay=doc?90:0;
+function hinhLayout(u,to){const o=hinhLo(u.vt,u.f),[tep,W,H]=o.a,sw=stage.clientWidth,rong=to&&sw>=861&&!khoThap(),doc=to&&sw<561&&W>1.5*H,w=doc?H:W,h=doc?W:H,xoay=doc?90:0;
   const cho=(x,y)=>{if(doc)[x,y]=[1-y,x];return `left:${+(x*100).toFixed(1)}%;top:${+(y*100).toFixed(1)}%`;},pc=v=>+(v*100).toFixed(1)+'%';
   const mat=o.g.map(([x,y,a],i)=>{const t=huong(D.vt[u.vt].g[i][2]);return `<i class="mat ${benNao(a+xoay)}" style="${cho(x,y)}">${rong?t:vietTat(t)}</i>`;}).join('');
   const [cx,cy,ca]=o.cua,cua=`<i class="cua" style="${cho(cx,cy)};--g:${ca+xoay+180}deg"></i>${rong?`<i class="ten-cua ${benNao(ca)}" style="${cho(cx,cy)}">Cửa vào</i>`:''}`;
@@ -1982,7 +2042,7 @@ function hinhLayout(u,to){const o=hinhLo(u.vt,u.f),[tep,W,H]=o.a,sw=stage.client
   const nd=`<span class="lo-h" style="--tl:${+(w/h).toFixed(3)}"><img src="${ANH[tep]}" width="${W}" height="${H}" alt="Layout căn ${u.ma}, ${esc(u.loai)}: ${esc(boTri(o))}"${doc?` class="doc" style="width:${(W/H*100).toFixed(1)}%"`:''}>${nhan}${do_}${cua}${mat}</span><i class="kim" style="--g:${o.bac+xoay}deg" title="Hướng Bắc"><b>B</b></i>`;
   return to?`<div class="lo to">${nd}</div>`:`<button type="button" class="lo" aria-label="Phóng to layout căn ${u.ma}">${nd}</button>`;}
 /* đo trên trang rồi sắp: chừa lề vừa đủ cho ô hướng và dấu cửa nhô ra ngoài hình, kim Bắc vào góc trống, số đo tránh nhãn cửa, nhãn đè nhau thì đẩy ra */
-function xepLo(o){const K=o.querySelector('.lo');if(!K)return;const q=s=>[...K.querySelectorAll(s)].filter(e=>getComputedStyle(e).display!=='none'),R=e=>e.getBoundingClientRect(),le=[3,3,3,3],h=K.querySelector('.lo-h'),kim=K.querySelector('.kim');
+function xepLo(o){const K=o.querySelector('.lo');if(!K||!K.offsetWidth)return;K.querySelectorAll('.n,.mat').forEach(e=>{e.style.margin='';});const q=s=>[...K.querySelectorAll(s)].filter(e=>getComputedStyle(e).display!=='none'),R=e=>e.getBoundingClientRect(),le=[3,3,3,3],h=K.querySelector('.lo-h'),kim=K.querySelector('.kim');
   const de=(a,b,m)=>{const x=Math.min(a.right,b.right)-Math.max(a.left,b.left)+m,y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)+m;return x>0&&y>0?[x,y]:null;},vuong=()=>{const a=R(kim);return [h,...q('.mat,.ten-cua')].map(e=>de(a,R(e),3)).find(Boolean);};
   /* hình nằm giữa nên thêm lề một bên chỉ dời được nửa phần đó: lặp tới khi vừa */
   const chua=canKim=>{for(let v=0;v<24;v++){K.style.padding=le.map(x=>Math.ceil(x)+'px').join(' ');const k=R(K),them=[0,0,0,0];q('.mat,.cua,.ten-cua,.kt,.kt b').forEach(e=>{const r=R(e);[k.top-r.top,r.right-k.right,r.bottom-k.bottom,k.left-r.left].forEach((d,i)=>{them[i]=Math.max(them[i],d);});});
@@ -2004,6 +2064,9 @@ function thongSo(u){const o=hinhLo(u.vt,u.f),kia=tangKia(u),ct=kia?'':cungTang(u
    +(u.vuon&&u.vt==='36V'?muc('Sân vườn riêng',met2(u.vuon)+' <small>(số in trên bản vẽ tầng 36, có thể đã gồm phần sân vườn tầng 37)</small>',1):'')
    +doi.map(([a,b],i)=>muc(a,b,doi.length%2&&i===doi.length-1)).join('')+muc('Bố trí',esc(boTri(o)),1)+(ct&&ct.length>=16?muc('Cùng vị trí này ở tầng',ct,1):'')+muc('Bàn giao','Dự kiến 12/2029, đầy đủ nội thất',1);}
 const tenThe=u=>`<i class="chip" style="background:${u.mau}"></i>${esc(u.ma)} · ${esc(u.loai)}`,phuThe=u=>{const k=tangKia(u);return `Tháp ${THAP[u.id].ten} · ${k?'căn hai tầng '+Math.min(u.f,k.f)+'–'+Math.max(u.f,k.f):'tầng '+u.f+(D.vt[u.vt].g.length>1?' · căn góc':'')}`;};
+/* gộp tầm nhìn các mặt thoáng thành một cụm cho dòng dưới tên căn; máy tính đã thấy ngay hình nhìn ra nên chỉ ghi khi màn thấp che mất hình thứ hai */
+const raGon=u=>{const m=tamNhin(u.vt,u.f),c=['bt','bc','go','sw','tp'].filter(k=>m.some(x=>x.ra.includes(k))),d=c.includes('bt')?c.filter(k=>k!=='bc'):c;
+  return `<span class="ra-gon n${m.length}"> · nhìn ra ${d.map(k=>NHIN[k]).join(', ')||'khu dân cư'}${m.some(x=>x.vuong)?`, một phần sang tháp ${THAP[u.id==='A'?'B':'A'].ten}`:''}</span>`;};
 const nutTang=u=>{const k=tangKia(u);return k?[u,k].sort((a,b)=>a.f-b.f).map(x=>`<button type="button" data-tang="${x.f}"${x===u?' class="on" aria-pressed="true"':' aria-pressed="false"'}>Tầng ${x.f}</button>`).join(''):'';};
 
 /* ---------- Khung vẽ ---------- */
@@ -2301,6 +2364,7 @@ addEventListener('resize',()=>NHAN.concat(nhanCan).forEach(o=>{o.w=0;}));
 /* ---------- Bay camera ---------- */
 let bay=null;
 function fly(pos,tgt,ms,xong){bay={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,s:performance.now(),d:giam?1:ms||1300,xong};capLech();}
+const khoThap=()=>innerHeight<=500;      // điện thoại xoay ngang: thẻ căn không đủ chỗ cho hình layout, bấm vào căn thì mở thẳng bản lớn (mốc này trùng với các đoạn max-height:500px trong app.css)
 const hep=()=>stage.clientWidth<700,gon=()=>hep()||stage.clientHeight<500,xa=()=>hep()?1.06:1;   // màn hẹp: lùi camera cho đủ khung
 const quanh=(x,y,z,az,r,cao)=>V3(x+Math.sin(az*RAD)*r,cao,z-Math.cos(az*RAD)*r);
 const CANH={B:[205,250,118,58],A:[128,205,96,48]};           // nhìn cận từng tháp: phương vị, khoảng cách, cao camera, cao điểm nhìn; chọn phía không bị tháp kia che
@@ -2438,18 +2502,19 @@ function toCan(i){if(!FM.g)return;toPhu();
   const u=i>=0?canTang(FM.tw,FM.f)[i]:null;if(u){const y0=sanY(THAP[FM.tw],FM.f),G=luoi();goTuong(G,lui(D.vt[u.vt].p,-.05),.24,y0,y0+CAO_GO+.1,GO.doBen,GO.doTren);FM.vien=lam(G,M.go);FM.g.add(FM.vien);}
   nhanCan.forEach((o,k)=>o.e.classList.toggle('do',k===i));tinhBong();
   document.querySelectorAll('#projInfo [data-can]').forEach(b=>b.classList.toggle('on',+b.dataset.can===i));}
-function chonCan(i,bao){FM.can=i;toCan(i);veThe();const u=canTang(FM.tw,FM.f)[i];if(bao)baoCha('map3d_can',{thap:THAP[FM.tw].ten,loai:u.loai,tang:FM.f});}
+function chonCan(i,bao){FM.can=i;toCan(i);veThe();const u=canTang(FM.tw,FM.f)[i];if(!bao)return;baoCha('map3d_can',{thap:THAP[FM.tw].ten,loai:u.loai,tang:FM.f});
+  if(khoThap()&&!VE){veLuc=performance.now();moVe(FM.tw,FM.f,i,'can',true);}}
 function theThap(id){const t=THAP[id],c=$('card');if(!t)return;c.className='la-thap';anhThe(id==='B'?['pc-mai-lumia.webp','các tầng trên của tháp Lumia']:null);
   $('cTitle').textContent='Tháp '+t.ten;$('cType').textContent=t.tong+' tầng · '+MO_THAP[id][0][1];
   $('cTable').innerHTML=nhomLoai(t).slice(0,3).map(r=>`<tr><td>${r.ten}</td><td>${lien(r.tim+' m²')} <small>tim tường</small></td></tr>`).join('');
   $('cNote').textContent='Diện tích theo mặt bằng của chủ đầu tư. Hình ảnh minh họa.';
   $('cThap').innerHTML=`<button type="button" class="chinh" data-mb="${id}">${tangBam?'Mặt bằng tầng '+tangBam:'Mặt bằng tầng'}</button><button type="button" data-gh="${id}">Danh sách căn</button>`;
   c.style.display='block';c.scrollTop=0;nhuongCho();}
-const LOI_HINH='<i></i>Cửa vào. Ô đen: hướng từng mặt thoáng.';
+const LOI_HINH='<span><i></i>Cửa vào</span><span><i class="o"></i>Hướng nhìn</span>';
 const LOI_NOTE='Layout, diện tích theo bản vẽ của chủ đầu tư; màu và nhãn tiếng Việt do PaceLand thêm. Hướng, tầm nhìn, kích thước do PaceLand đo trên bản vẽ và mô hình 3D, là ước tính. Giá và chính sách theo văn bản chính thức của chủ đầu tư. Hình ảnh minh họa.';
 const uChon=()=>FM.on&&FM.can>=0?canTang(FM.tw,FM.f)[FM.can]:null;
 function veThe(){const u=uChon();if(!u)return anThe();const c=$('card'),giuCho=c.dataset.can===u.vt?c.scrollTop:0;
-  c.className='co-can';c.dataset.can=u.vt;anhThe(null);$('cTitle').innerHTML=tenThe(u);$('cType').textContent=phuThe(u);
+  c.className='co-can';c.dataset.can=u.vt;anhThe(null);$('cTitle').innerHTML=tenThe(u);$('cType').innerHTML=phuThe(u)+raGon(u);$('cVe').textContent='Mặt bằng tầng '+u.f;
   $('cSo').innerHTML=soChinh(u);$('cTang').innerHTML=nutTang(u);$('cLo').innerHTML=hinhLayout(u);$('cRa').innerHTML=oRa(u);$('cTs').innerHTML=thongSo(u);$('cTable').innerHTML='';$('cChu').innerHTML=LOI_HINH;$('cNote').textContent=LOI_NOTE;
   c.style.display='block';nhuongCho();c.scrollTop=giuCho;xepLo($('cLo'));henRa();}
 /* hình layout của tầng đang mở tải sẵn trên máy tính, bấm vào căn là hiện ngay */
@@ -2458,7 +2523,7 @@ function napLo(ds){if(nho||!matchMedia('(hover:hover)').matches)return;const co=
 /* ---------- Hình nhìn ra từ căn: chụp từ chính cảnh 3D, đúng độ cao và hướng của từng mặt thoáng ---------- */
 const RA_ANH=new Map();let raHen=0;
 const khoaRa=(u,k)=>[u.id,u.f,u.vt,k,hoangHon?1:0,satOn&&satOk?nenBan:-1].join('|');
-function oRa(u){const m=tamNhin(u.vt,u.f);return `<div class="ra${m.length===1?' mot':''}">${m.map((o,k)=>{const a=RA_ANH.get(khoaRa(u,k));return `<button type="button" data-mat="${k}" aria-label="Đứng tại căn ${u.ma} nhìn về hướng ${o.h}"><span class="ra-anh"><img data-k="${k}" alt=""${a?` src="${a}"`:' hidden'}></span><b>${o.h}</b>${esc(loiNhin(o,u.id))}</button>`;}).join('')}</div>`;}
+function oRa(u){const m=tamNhin(u.vt,u.f);return `<div class="ra n${m.length}">${m.map((o,k)=>{const a=RA_ANH.get(khoaRa(u,k));return `<button type="button" data-mat="${k}" aria-label="Đứng tại căn ${u.ma} nhìn về hướng ${o.h}"><span class="ra-anh"><img data-k="${k}" alt=""${a?` src="${a}"`:' hidden'}></span><b>${o.h}</b>${esc(loiNhin(o,u.id))}</button>`;}).join('')}</div>`;}
 function henRa(ngay){clearTimeout(raHen);const u=uRa();if(!u||NC.on)return;raHen=setTimeout(()=>{if(NC.on)return;if(bay&&$('fpv').style.display!=='flex'){henRa();return;}chupRa(uRa());},ngay?30:320);}
 const uRa=()=>VE&&VE.tab==='can'&&$('fpv').style.display==='flex'?canTang(VE.id,VE.f)[VE.i]:uChon();
 const veRa=()=>{const u=uChon();if(u)$('cRa').innerHTML=oRa(u);};      // đổi nắng: bỏ hình cũ, chờ chụp lại
@@ -2471,10 +2536,11 @@ function chupRa(u){if(!u)return;const ds=D.vt[u.vt].g.map((_,k)=>k),thieu=ds.fil
     renderer.setScissorTest(false);renderer.setViewport(0,0,co.x,co.y);if(FM.g)FM.g.visible=hien;if(FM.on)catMB();troi.position.copy(camera.position);renderer.render(scene,camera);
     while(RA_ANH.size>90)RA_ANH.delete(RA_ANH.keys().next().value);}catch(e){renderer.setScissorTest(false);console.error(e);return;}
   document.querySelectorAll('#cRa,#fpCan').forEach(o=>{if(o.id==='cRa'&&uChon()!==u)return;o.querySelectorAll('img[data-k]').forEach(i=>{const a=RA_ANH.get(khoaRa(u,+i.dataset.k));if(a){i.src=a;i.hidden=false;}});});}
-/* thẻ vừa hiện mà đè lên bảng Góc nhìn thì gập bảng lại; nút mở bảng vẫn còn */
-function nhuongCho(){capLech();const w=$('sideWrap');if(w.classList.contains('closed'))return;const a=$('card').getBoundingClientRect(),b=$('side').getBoundingClientRect();
-  if(b.width&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top){w.classList.add('closed');$('sideT').setAttribute('aria-expanded','false');}}
-function anThe(){const c=$('card');c.style.display='none';c.className='';delete c.dataset.can;anhThe(null);capLech();}
+/* thẻ vừa hiện mà đè lên bảng Góc nhìn thì gập bảng lại, nút mở bảng vẫn còn; trên máy tính, đóng thẻ căn thì bảng mở lại như cũ */
+function traCho(){const w=$('sideWrap');if(!w.dataset.tu)return;delete w.dataset.tu;if(stage.clientWidth>=861){w.classList.remove('closed');$('sideT').setAttribute('aria-expanded','true');}}
+function nhuongCho(){const w=$('sideWrap');if(!$('card').classList.contains('co-can'))traCho();capLech();if(w.classList.contains('closed'))return;const a=$('card').getBoundingClientRect(),b=$('side').getBoundingClientRect();
+  if(b.width&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top){w.classList.add('closed');w.dataset.tu='1';$('sideT').setAttribute('aria-expanded','false');capLech();}}
+function anThe(){const c=$('card');c.style.display='none';c.className='';delete c.dataset.can;anhThe(null);traCho();capLech();}
 
 /* ---------- Nhìn từ căn: đứng ngay mép ban công hoặc mép sân vườn, xoay để nhìn quanh ---------- */
 /* từ cửa sổ (x,z) đi theo hướng (dx,dz) bao xa thì ra tới mép sàn */
@@ -2491,24 +2557,24 @@ function nhinTu(u,mat){const v=D.vt[u.vt],k=Math.max(0,Math.min(v.g.length-1,mat
   camera.position.copy(p);controls.target.copy(p).add(d);NC.fov=hep()?74:60;coKhung();controls.update();
   $('nhinTen').textContent=`Nhìn từ căn ${u.ma}`;$('nhinTang').textContent='Tầng '+u.f;$('nhinGiam').disabled=!canCungCot(u,-1);$('nhinLen').disabled=!canCungCot(u,1);$('nhinMo').textContent=`Hướng ${huong(g[2])}. Minh họa: nền là ảnh vệ tinh, chưa dựng công trình xung quanh.`;
   $('nhinHuong').innerHTML=v.g.length>1?v.g.map((x,i)=>`<button type="button" data-mat="${i}"${i===k?' class="on" aria-pressed="true"':' aria-pressed="false"'}>${huong(x[2])}</button>`).join(''):'';
-  baoCha('map3d_nhin_can',{thap:t.ten,loai:u.loai,tang:u.f});}
+  doDay();baoCha('map3d_nhin_can',{thap:t.ten,loai:u.loai,tang:u.f});}
 /* căn cùng vị trí ở tầng kế trên (d=1) hoặc kế dưới (d=-1) */
 function canCungCot(u,d){const a=THAP[u.id].co;for(let i=a.indexOf(u.f)+d;i>=0&&i<a.length;i+=d){const x=canTang(u.id,a[i]).find(c=>c.vt===u.vt);if(x)return x;}return null;}
 function thoatNhin(veLai){if(!NC.on)return;NC.on=false;manRieng('nhin',false);
   if(FM.on&&NC.u.id===FM.tw&&NC.u.f!==FM.f){const t=THAP[FM.tw],dy=fy(t,NC.u.f)-fy(t,FM.f);FM.f=NC.u.f;FM.can=NC.u.i;NC.p.y+=dy;NC.t.y+=dy;$('floor').value=t.co.indexOf(FM.f);capTang();veThap();}stage.classList.remove('nhin-can');$('nhinBar').hidden=true;
   Object.assign(controls,{enableZoom:true,enablePan:true,minDistance:GH.gan,maxDistance:GH.xa,minPolarAngle:0,maxPolarAngle:GH.polar,rotateSpeed:1,minAzimuthAngle:-Infinity,maxAzimuthAngle:Infinity});
   camera.position.copy(NC.p);controls.target.copy(NC.t);coKhung();controls.update();
-  if(FM.on&&veLai!==false){$('floorbox').hidden=false;dungTang();veThe();}}
+  if(FM.on&&veLai!==false){$('floorbox').hidden=false;doDay();dungTang();veThe();}}
 
 /* ---------- Popup bản vẽ: thẻ "Layout căn" và thẻ "Mặt bằng tầng" ---------- */
-let VE=null;
-function moVe(id,f,i,tab){const t=THAP[id];if(!t||!D.ve[id])return;if(!t.co.includes(f))f=MAC[id];const n=canTang(id,f).length;VE={id,f,i:i>=0&&i<n?i:-1};VE.tab=tab==='can'&&VE.i>=0?'can':'tang';
+let VE=null,veLuc=0;      // veLuc: lúc popup tự mở theo cú chạm lên sàn, để bỏ cú "click" mà điện thoại bắn thêm ngay sau đó
+function moVe(id,f,i,tab,im){const t=THAP[id];if(!t||!D.ve[id])return;if(!t.co.includes(f))f=MAC[id];const n=canTang(id,f).length;VE={id,f,i:i>=0&&i<n?i:-1};VE.tab=tab==='can'&&VE.i>=0?'can':'tang';
   const o=$('fpv'),dangMo=o.style.display==='flex';o.style.display='flex';veVe();if(!dangMo){manRieng('xem-ve',true);$('fpX').focus();}
-  baoCha('map3d_ban_ve',Object.assign({thap:t.ten,tang:f},VE.tab==='can'?{loai:canTang(id,f)[VE.i].loai}:{}));}
+  if(!im)baoCha('map3d_ban_ve',Object.assign({thap:t.ten,tang:f},VE.tab==='can'?{loai:canTang(id,f)[VE.i].loai}:{}));}
 function veVe(){const {id,f,i,tab}=VE,t=THAP[id],ds=canTang(id,f),u=ds[i],can=tab==='can',o=$('fpv');o.dataset.tw=id;o.dataset.f=f;o.dataset.tab=tab;
   $('fpTab').hidden=!u;$('fpTab').querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});$('fpDoi').hidden=!can||ds.length<2;
   $('fpCan').hidden=$('fpHoi').hidden=$('fpXem').hidden=!can;$('fpWrap').hidden=$('fpInfo').hidden=$('fpTo').hidden=$('fpSrc').hidden=can;
-  if(can){$('fpTitle').innerHTML=tenThe(u)+`<small>${phuThe(u)}</small>`;$('fpWrap').innerHTML='';const x=nutTang(u);
+  if(can){$('fpTitle').innerHTML=tenThe(u)+`<small>${phuThe(u)+raGon(u)}</small>`;$('fpWrap').innerHTML='';const x=nutTang(u);
     $('fpCan').innerHTML=`<div class="fp-hinh">${x?`<div class="hai-tang" role="group" aria-label="Tầng của căn hai tầng">${x}</div>`:''}${hinhLayout(u,true)}<p class="chu">${LOI_HINH}</p></div><div class="fp-tin"><dl class="ts so">${soChinh(u)}</dl>${oRa(u)}<dl class="ts">${thongSo(u)}</dl>${u.ma==='B.36.01'?`<figure><img src="${ANH['pc-ho-villa.webp']}" alt="Phối cảnh hồ bơi trên cao của Sky Villa"><figcaption>Phối cảnh của chủ đầu tư, hình ảnh minh họa: hồ bơi trên cao của Sky Villa.</figcaption></figure>`:''}<p class="fp-ghi">${LOI_NOTE}</p></div>`;$('fpCan').scrollTop=0;xepLo($('fpCan'));henRa(true);return;}
   const V=D.ve[id],k=V.tep[String(f)]?String(f):'4-19',[tep,h]=V.tep[k],w=V.w,goc=360-D.len;
   const sv=ds.map((x,j)=>`<polygon data-i="${j}" points="${D.vt[x.vt].v.map(p=>p.join(',')).join(' ')}"${j===i?' class="on"':''}><title>${x.ma} · ${esc(x.loai)} · ${so(x.tim)} m²</title></polygon>`).join('');
@@ -2525,9 +2591,9 @@ function dongVe(){if($('fpv').style.display!=='flex')return;$('fpv').style.displ
 /* Bản vẽ và "Nhìn từ căn" dùng cả màn hình như popup: nút gọi/Zalo nổi tạm ẩn để không đè lên hình (bản một file: lớp .xem-ve,
    .nhin trên <html>; nhúng trên paceland.vn: báo trang cha 'mo'/'dong' như popup, trang cha ẩn nút và dải dẫn xuống của nó) */
 /* thanh chọn tầng, thanh nhìn từ căn cao thấp tùy ghi chú của tầng và khổ máy: thẻ căn, la bàn, dòng nguồn ảnh luôn đứng trên thanh 8 px */
-{const thanh=[$('floorbox'),$('nhinBar')],doDay=()=>{const b=thanh.find(e=>e.offsetHeight);
-  if(b)stage.style.setProperty('--day',(stage.getBoundingClientRect().bottom-b.getBoundingClientRect().top+8)+'px');else stage.style.removeProperty('--day');};
- if(window.ResizeObserver){const ro=new ResizeObserver(doDay);thanh.concat(stage).forEach(e=>ro.observe(e));}}
+function doDay(){const b=[$('floorbox'),$('nhinBar')].find(e=>e.offsetHeight);
+  if(b)stage.style.setProperty('--day',(stage.getBoundingClientRect().bottom-b.getBoundingClientRect().top+8)+'px');else stage.style.removeProperty('--day');}
+if(window.ResizeObserver){const ro=new ResizeObserver(doDay);[$('floorbox'),$('nhinBar'),stage].forEach(e=>ro.observe(e));}
 function manRieng(ten,on){document.documentElement.classList.toggle(ten,on);if(window.parent!==window)try{window.parent.postMessage({pl3d:1,viec:on?'mo':'dong',cach:ten},'https://paceland.vn');}catch(e){}}
 
 /* ---------- Gắn sự kiện giao diện ---------- */
@@ -2547,8 +2613,7 @@ $('floorTang').addEventListener('click',()=>{const a=THAP[FM.tw].co;doiTang(a[a.
 $('floorX').addEventListener('click',()=>thoatMB());
 $('cX').addEventListener('click',()=>{const ti=$('card').classList.contains('la-ti');anThe();if(ti)boTien();else{FM.can=-1;toCan(-1);}});
 $('cVe').addEventListener('click',()=>moVe(FM.tw,FM.f,FM.can));
-$('cTo').addEventListener('click',()=>moVe(FM.tw,FM.f,FM.can,'can'));
-$('cLo').addEventListener('click',()=>moVe(FM.tw,FM.f,FM.can,'can'));
+['cTo','cTo2','cLo'].forEach(k=>$(k).addEventListener('click',()=>moVe(FM.tw,FM.f,FM.can,'can')));
 $('cTang').addEventListener('click',e=>{const b=e.target.closest('[data-tang]');if(b){doiTang(+b.dataset.tang);const n=$('cTang').querySelector('.on');if(n)n.focus();}});
 $('cNhin').addEventListener('click',()=>{const u=uChon();if(u)nhinTu(u,0);});
 $('cRa').addEventListener('click',e=>{const b=e.target.closest('[data-mat]'),u=uChon();if(b&&u)nhinTu(u,+b.dataset.mat);});
@@ -2557,6 +2622,7 @@ $('nhinHoi').addEventListener('click',()=>{const u=NC.u;thoatNhin();if(window.gh
 [['nhinGiam',-1],['nhinLen',1]].forEach(([k,d])=>$(k).addEventListener('click',()=>{const u=canCungCot(NC.u,d);if(u)nhinTu(u,NC.mat);}));
 $('nhinHuong').addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(b)nhinTu(NC.u,+b.dataset.mat);});
 $('cThap').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.mb){const f=tangBam;anThe();batMB(b.dataset.mb,f||MAC[b.dataset.mb]);}});
+$('fpv').addEventListener('click',e=>{if(performance.now()-veLuc<350){e.stopImmediatePropagation();e.preventDefault();}},true);
 $('fpX').addEventListener('click',dongVe);$('fpTo').addEventListener('click',()=>phongVe(!$('fpWrap').classList.contains('to')));
 $('fpv').addEventListener('click',e=>{if(e.target.id==='fpv'){dongVe();return;}const p=e.target.closest('polygon[data-i]');if(p){chonVe(VE.f,+p.dataset.i);return;}
   const b=e.target.closest('button');if(!b||!VE)return;const n=canTang(VE.id,VE.f).length,u=canTang(VE.id,VE.f)[VE.i];
@@ -2568,7 +2634,7 @@ $('fpv').addEventListener('click',e=>{if(e.target.id==='fpv'){dongVe();return;}c
   else if(b.id==='fpHoi'){dongVe();if(window.ghMo)window.ghMo('layout',{u});}});
 addEventListener('keydown',e=>{if(VE&&VE.tab==='can'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$(e.key==='ArrowLeft'?'fpTruoc':'fpSau').click();return;}
   if(e.key!=='Escape')return;if($('fpv').style.display==='flex'){dongVe();return;}if($('gh')&&$('gh').open)return;if(NC.on){thoatNhin();return;}if($('card').style.display==='block'){$('cX').click();return;}if(FM.on)thoatMB();});
-$('sideT').addEventListener('click',()=>{const w=$('sideWrap'),dong=!w.classList.contains('closed');w.classList.toggle('closed',dong);$('sideT').setAttribute('aria-expanded',String(!dong));capLech();});
+$('sideT').addEventListener('click',()=>{const w=$('sideWrap'),dong=!w.classList.contains('closed');w.classList.toggle('closed',dong);delete w.dataset.tu;$('sideT').setAttribute('aria-expanded',String(!dong));capLech();});
 function chonGoc(v){document.querySelectorAll('#views [data-v]').forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});}
 $('views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;chonGoc(v);quay(false);if(FM.on)thoatMB(false);boTien();if(THAP[v])chonThap(v,false);else anThe();VIEWS[v]();if(gon())$('sideT').click();});
 function quay(on){controls.autoRotate=on;const b=document.querySelector('#toggles [data-t="rotate"]');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));}
@@ -2645,7 +2711,7 @@ Object.values(THAP).forEach(t=>catThap(t,null));
 coKhung();datNang();moiTruong();veDuAn();veTien();veThap();apSat();
 if(hep()||innerHeight<500){$('sideWrap').classList.add('closed');$('sideT').setAttribute('aria-expanded','false');}   /* điện thoại dọc, điện thoại xoay ngang */
 /* đổi bề ngang màn hình (xoay điện thoại, kéo cửa sổ): sắp lại hình layout. Chỉ đổi chiều cao (thanh địa chỉ co giãn) thì để yên */
-{let rongCu=0,hen=0;addEventListener('resize',()=>{clearTimeout(hen);hen=setTimeout(()=>{const w=stage.clientWidth;if(w===rongCu)return;rongCu=w;if(uChon()&&$('card').classList.contains('co-can'))veThe();if(VE)veVe();},180);});rongCu=stage.clientWidth;}
+{let khoCu='',hen=0;const kho=()=>stage.clientWidth+(khoThap()?' thấp':'');addEventListener('resize',()=>{clearTimeout(hen);hen=setTimeout(()=>{if(kho()===khoCu){if(VE)xepLo($('fpCan'));return;}khoCu=kho();if(uChon()&&$('card').classList.contains('co-can'))veThe();if(VE)veVe();},180);});khoCu=kho();}
 /* mở theo link: ?thap=lumia&tang=12&can=5 (thêm &layout=1 để mở luôn layout cỡ lớn, &nhin=1 để đứng ở căn nhìn ra) */
 {const q=new URLSearchParams(location.search),v=(q.get('thap')||'').toLowerCase(),tw=/^(b|lumia)$/.test(v)?'B':/^(a|sol|the-sol)$/.test(v)?'A':'';
   if(tw){const f=+q.get('tang'),c=+q.get('can');if(f||c){const F=THAP[tw].co.includes(f)?f:MAC[tw],i=c?canTang(tw,F).findIndex(u=>u.n===c):-1;batMB(tw,F,i>=0?i:null);if(i>=0&&q.get('nhin'))nhinTu(canTang(tw,F)[i],0);else if(i>=0&&q.get('layout'))moVe(tw,F,i,'can');}else chonThap(tw,true);}
