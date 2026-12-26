@@ -7,11 +7,12 @@ Bản đồ 3D dự án của PaceLand, đặt trên GitHub Pages để không l
 | `the-global-city/` | https://paceland.vn/3d/the-global-city.html | Bản đồ 3D toàn khu The Global City |
 | `palm-river/` | https://paceland.vn/3d/palm-river.html | Bản đồ 3D Palm River: 4 tháp, mặt bằng tầng điển hình Tháp 3, Tháp 4 |
 | `noxh-vinhomes-ba-diem/` | https://paceland.vn/3d/noxh-vinhomes-ba-diem.html | Bản đồ 3D NOXH Vinhomes Bà Điểm (Khu nhà ở xã hội xã Bà Điểm): 21 lô nhà ở và tiện ích theo quy hoạch 1/500 |
+| `solina-signature/` | https://paceland.vn/3d/solina-signature.html | Bản đồ 3D Solina Signature by Wyndham (Vũng Tàu): tháp Lumia và The Sol, bản vẽ của chủ đầu tư trải trên sàn từng tầng |
 
 Mỗi thư mục gồm:
 
 - `index.html`: trang 3D, gồm code, dữ liệu căn và ảnh nhúng sẵn.
-- Bản vẽ gốc, trang tự nạp khi mở: `ban-ve.json` (The Global City), `mat-bang-t3.webp`, `mat-bang-t4.webp` (Palm River), `quy-hoach.webp` (NOXH Vinhomes Bà Điểm: bản vẽ quy hoạch sử dụng đất kèm Quyết định 7336/QĐ-UBND, đã cắt khung tên).
+- Bản vẽ gốc, trang tự nạp khi mở: `ban-ve.json` (The Global City), `mat-bang-t3.webp`, `mat-bang-t4.webp` (Palm River), `quy-hoach.webp` (NOXH Vinhomes Bà Điểm: bản vẽ quy hoạch sử dụng đất kèm Quyết định 7336/QĐ-UBND, đã cắt khung tên), `mb-b-*.webp`, `mb-a-*.webp` (Solina Signature: mặt bằng từng tầng Lumia và The Sol; ảnh `pc-*.webp` là phối cảnh của chủ đầu tư, hình ảnh minh họa).
 - `ban-do-3d-<thu-muc>.jpg`: ảnh chia sẻ 1200×630 của trang trên paceland.vn.
 
 Trang trên paceland.vn (repo `paceland-website`, file `3d/<thu-muc>.html`) nhúng bản ở đây toàn màn hình và chuyển tiếp tham số trên link (`?du-an=...`, `?thap=...`, `?lo=...`). Bản ở đây gắn `noindex, indexifembedded`: Google không xếp hạng link github.io, nhưng vẫn đọc nội dung khi nó được nhúng trên paceland.vn.
