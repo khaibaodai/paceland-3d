@@ -190,6 +190,7 @@ button.n{text-shadow:none}
 #duAn.ct{max-height:calc(100% - 94px)}
 #ctVe{display:flex;align-items:center;gap:4px;min-height:38px;padding:0 12px 0 3px;color:var(--ink-soft)}
 @media (hover:hover){#ctVe:hover{color:var(--red)}}
+html:not(.dung-phim) #ctVe:focus-visible{outline:0}
 #ctVe svg{width:18px;height:18px}
 #ctAnh{display:block;width:100%;height:auto;aspect-ratio:16/8.4;object-fit:cover;background:#dcd6ca}
 #ctTen{font-size:19px;line-height:1.25;margin:2px 16px 2px}
@@ -1501,6 +1502,8 @@ $('#lopNut').onclick = () => { const l = $('#lop'); l.hidden = !l.hidden; $('#lo
 for (const i of $('#lop').querySelectorAll('input')) { const k = i.dataset.l; i.checked = k === 'cay' ? !B.GON || true : k === 'metro' ? MT.hien : !!LOP[k.split(',')[0]]; i.onchange = () => { if (k === 'cay') { B.anCay = !i.checked; B.doiLop(); } else if (k === 'metro') { MT.hien = LOP.ga = i.checked; for (const m of MT.vat || []) m.visible = i.checked && !HT.bat; } else for (const x of k.split(',')) LOP[x] = i.checked ? 1 : 0; xepLai(); B.dong(); }; }
 $('#dung').onclick = () => { boChon(); B.moc(); };
 const ngd = $('#nguon'); $('#nguonNut').onclick = () => ngd.showModal(); $('#nguonX').onclick = () => ngd.close(); ngd.addEventListener('click', e => { if (e.target === ngd) ngd.close(); });
+/* Mở bảng thì nút quay lại được trỏ sẵn cho khách dùng bàn phím. Khách bấm chuột từ bài viết sang thì đừng vẽ khung đỏ quanh nút đó: chỉ vẽ sau khi có bấm phím Tab. */
+addEventListener('keydown', e => { if (e.key === 'Tab') trang.classList.add('dung-phim'); }, true); addEventListener('pointerdown', () => trang.classList.remove('dung-phim'), true);
 /* Esc đóng lần lượt: danh sách tìm, bảng lớp, phim, bay quanh, thẻ tòa nhà, dự án đang mở */
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.defaultPrevented || ngd.open) return; const l = $('#lop');
