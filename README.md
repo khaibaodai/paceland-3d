@@ -22,3 +22,14 @@ Trang trên paceland.vn (repo `paceland-website`, file `3d/<thu-muc>.html`) nhú
 Giao diện theo nhận diện PaceLand (cùng màu, font với `assets/css/styles.css` của trang chính). Đổi màu khung, nút, chữ ở `:root` trong CSS của `index.html`; đổi màu nhãn vẽ trong cảnh 3D ở khối `PL` đầu script. Màn hình chờ `#__boot` giống hệt `.tai` bên trang nhúng: sửa bên này thì sửa cả bên kia.
 
 Thêm bản đồ mới: tạo thư mục `<ten-du-an>/` cùng cấu trúc ở repo này, rồi thêm trang `3d/<ten-du-an>.html` bên repo `paceland-website`.
+
+## Quyền sở hữu
+
+© Công Ty Cổ Phần Đầu Tư Pace Land (PaceLand). Mô hình khối, giao diện, bảng thông tin, hiệu ứng và mã nguồn do PaceLand viết: giữ mọi quyền. Kho này công khai để paceland.vn nhúng bản đồ, không kèm giấy phép sử dụng lại. Muốn tải về dùng, sửa hoặc nhúng nơi khác, viết cho contact@paceland.vn. Điều khoản đầy đủ: https://paceland.vn/dieu-khoan-su-dung.html
+
+Không thuộc PaceLand:
+
+- Dữ liệu nền trong `tp-hcm/d/` giữ giấy phép ODbL 1.0 và các giấy phép ghi trong `tp-hcm/NGUON-DU-LIEU.md`.
+- Tên, logo, phối cảnh, mặt bằng và bản vẽ dự án thuộc chủ đầu tư hoặc đơn vị giữ quyền.
+- Ảnh vệ tinh thuộc Esri, Maxar, Earthstar Geographics, tải trực tiếp từ máy chủ của Esri.
+- three.js theo giấy phép MIT.

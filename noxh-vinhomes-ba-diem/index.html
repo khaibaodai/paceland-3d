@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, indexifembedded">
+<meta name="copyright" content="Bản đồ 3D © Công Ty Cổ Phần Đầu Tư Pace Land (PaceLand). Điều khoản sử dụng: https://paceland.vn/dieu-khoan-su-dung.html">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>NOXH Vinhomes Bà Điểm – Bản đồ 3D quy hoạch | PaceLand</title>
 <meta name="description" content="Bản đồ 3D của PaceLand cho Khu nhà ở xã hội xã Bà Điểm (Vinhomes Bà Điểm, Happy Home): 21 lô nhà ở, trường học, bệnh viện, hồ và công viên theo quy hoạch 1/500.">
@@ -377,6 +378,8 @@ section .note{font-size:13px;line-height:1.6;color:var(--ink-soft);border-top:1p
 #gh .gh-o .gh-bay{position:absolute;left:-5000px;width:1px;height:1px;opacity:0;pointer-events:none}
 .gh-o .chinh{width:100%;margin-top:16px;padding:13px;font-size:14px;font-weight:700}
 .gh-o .chinh:disabled{opacity:.7;cursor:progress}
+.gh-dy{margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+.gh-dy a{color:inherit;text-underline-offset:3px}
 #ghBao{margin-top:12px;padding:10px 12px;border:1px solid var(--red-line);border-radius:4px;background:var(--red-tint);font-size:13px;color:var(--red-deep)}
 .gh-nhanh{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 #gh.co-form .gh-nhanh{padding-top:14px;border-top:1px solid var(--line)}
@@ -663,6 +666,7 @@ html.nho-nhan .tag:not(.nhom):not(.do) span,html.nho-nhan .tag em{display:none} 
     <label for="ghGhi">Ghi chú <span>(không bắt buộc)</span></label><input id="ghGhi" name="ghi_chu" maxlength="300" placeholder="Điều muốn hỏi thêm về điều kiện, hồ sơ">
     <input class="gh-bay" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" id="ghGui" class="chinh">Gửi cho PaceLand</button>
+    <p class="gh-dy">Bằng việc gửi, anh/chị đồng ý để PaceLand liên hệ theo <a href="https://paceland.vn/chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a>.</p>
    </div>
    <p id="ghBao" role="alert" hidden></p>
    <div class="gh-nhanh"><p id="ghNhanh"></p>
